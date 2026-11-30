@@ -4,20 +4,22 @@ namespace Rapidez\Statamic\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
-use Rapidez\Core\Models\Product as CoreProduct;
 use Rapidez\Statamic\Models\Traits\HasContentEntry;
 use Rapidez\Statamic\Observers\RunwayObserver;
 use StatamicRadPack\Runway\Traits\HasRunwayResource;
 
 #[ObservedBy([RunwayObserver::class])]
-class Product extends CoreProduct
+class Product extends EavProduct
 {
     use HasRunwayResource, HasContentEntry;
 
-    protected $primaryKey = 'entity_id';
+    protected $primaryKey = 'sku';
+    protected $keyType = 'string';
+    public $incrementing = false;
+
+    public static ?string $modelName = 'runway_product';
 
     public string $linkField = 'linked_product';
-    public string $linkKey = 'sku';
     public string $collection = 'products';
 
     protected static function booting(): void

@@ -18,6 +18,7 @@ use Rapidez\Statamic\Commands\ImportBrands;
 use Rapidez\Statamic\Commands\InstallCommand;
 use Rapidez\Statamic\Commands\InvalidateCacheCommand;
 use Rapidez\Statamic\Commands\MigrateCmsPages;
+use Rapidez\Statamic\Commands\RepairLocalizedFieldsCommand;
 use Rapidez\Statamic\Contracts\ImportsBrands;
 use Rapidez\Statamic\Extend\Link\MagentoRunwayLinkType;
 use Rapidez\Statamic\Extend\SitesLinkedToMagentoStores;
@@ -134,6 +135,7 @@ class RapidezStatamicServiceProvider extends ServiceProvider
             InstallCommand::class,
             InvalidateCacheCommand::class,
             MigrateCmsPages::class,
+            RepairLocalizedFieldsCommand::class,
         ]);
 
         return $this;
@@ -211,7 +213,7 @@ class RapidezStatamicServiceProvider extends ServiceProvider
             )]);
         }
 
-        if (! Statamic::isCpRoute()) {
+        if (! Statamic::isCpRoute() || $this->isRunwayCpRoute()) {
             Blueprint::addNamespace('collections.brands', resource_path('blueprints/vendor/runway'));
             Blueprint::addNamespace('collections.products', resource_path('blueprints/vendor/runway'));
             Blueprint::addNamespace('collections.categories', resource_path('blueprints/vendor/runway'));
@@ -420,6 +422,11 @@ class RapidezStatamicServiceProvider extends ServiceProvider
     public function currentSiteIsEnabled(): bool
     {
         return ! config('statamic.sites.sites.'.Site::current()->handle().'.attributes.disabled', false);
+    }
+
+    public function isRunwayCpRoute(): bool
+    {
+        return request()->is(trim(config('statamic.cp.route'), '/').'/runway/*');
     }
 
     public function getSiteHandleByStoreId(): string

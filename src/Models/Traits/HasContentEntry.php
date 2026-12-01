@@ -97,6 +97,11 @@ trait HasContentEntry
 
     protected function augmentEntryValue(string $key, mixed $value): mixed
     {
+        // Runway preprocesses the raw values for the CP forms itself.
+        if (Statamic::isCpRoute()) {
+            return $value;
+        }
+
         $fieldtype = Collection::find($this->entry->collection)
             ?->entryBlueprint($this->entry->blueprint)
             ?->field($key)

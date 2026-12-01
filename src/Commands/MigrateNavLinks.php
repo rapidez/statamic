@@ -118,9 +118,6 @@ class MigrateNavLinks extends Command
         return null;
     }
 
-    /**
-     * The Runway fields linking to a product, category or brand, as handle => resource.
-     */
     protected function resourceFields(Blueprint $blueprint): array
     {
         return $blueprint->fields()->all()

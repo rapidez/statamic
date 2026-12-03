@@ -41,7 +41,7 @@
         "statamic/cms": "^6.26",
         "statamic/eloquent-driver": "^5.1",
         "tdwesten/statamic-builder": "^3.0",
-        "tormjens/eventy": "^0.8"
+        "tormjens/eventy": "~0.8"
     },
     "conflict": {
         "justbetter/statamic-glide-directive": "<4.1.0"

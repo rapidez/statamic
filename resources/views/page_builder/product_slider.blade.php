@@ -1,4 +1,4 @@
-@if($products && count($products->raw()))
+@if($products && count($products->raw() ?? []))
     <x-rapidez::productlist
         :title="$title->value() ?: false"
         :value="$products->raw()"

@@ -270,10 +270,6 @@ class RapidezStatamicServiceProvider extends ServiceProvider
         ], 'rapidez-statamic-pages');
 
         $this->publishes([
-            __DIR__.'/../resources/users/roles.yaml' => resource_path('users/roles.yaml'),
-        ], 'rapidez-statamic-roles');
-
-        $this->publishes([
             __DIR__.'/../database/migrations/create_users_table.php.stub' => database_path('migrations/0001_01_01_000000_create_users_table.php'),
         ], 'rapidez-statamic-users-migration');
 

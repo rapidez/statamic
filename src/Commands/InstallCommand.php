@@ -234,8 +234,6 @@ PHP;
         } else {
             $this->report('Statamic auth migration', 'skipped');
         }
-
-        $this->publish('rapidez-statamic-roles', $this->option('force'));
     }
 
     protected function setupUserModel(): void

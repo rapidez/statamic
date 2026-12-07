@@ -1,9 +1,0 @@
-admin:
-  title: Administrator
-  permissions:
-    - 'access cp'
-    - 'edit all globals'
-    - 'edit all entries'
-    - 'edit all terms'
-    - 'edit all navigation'
-    - 'edit all assets'

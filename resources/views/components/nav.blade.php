@@ -7,7 +7,6 @@
 <nav class="lg:hidden">
     <x-rapidez-statamic::nav-layer
         id="navigation"
-        is-form
         :children="$mobileNavData"
     />
 </nav>

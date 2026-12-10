@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Rapidez\Statamic\Collections\Products;
-use Rapidez\Statamic\Models\QueryBuilder\EntryFieldSortableBuilder;
 use Rapidez\Statamic\Models\Traits\HasContentEntry;
 use Rapidez\Statamic\Observers\RunwayObserver;
 use StatamicRadPack\Runway\Traits\HasRunwayResource;
@@ -36,10 +35,5 @@ class Product extends Model
     public function getTable()
     {
         return 'catalog_product_flat_' . RapidezStatamic::getCurrentStoreId();
-    }
-
-    public function newEloquentBuilder($query): Builder
-    {
-        return new EntryFieldSortableBuilder($query);
     }
 }

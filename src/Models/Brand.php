@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Rapidez\Core\Facades\Rapidez;
 use Rapidez\Core\Models\Attribute;
-use Rapidez\Statamic\Models\QueryBuilder\EntryFieldSortableBuilder;
 use Rapidez\Statamic\Models\Traits\HasContentEntry;
 use Rapidez\Statamic\Observers\RunwayObserver;
 use Rapidez\Statamic\Facades\RapidezStatamic;
@@ -77,10 +76,5 @@ class Brand extends Model
                 ->orWhere('value_store', 'LIKE', "%{$search}%")
                 ->orWhere('sort_order', 'LIKE', "%{$search}%");
         });
-    }
-
-    public function newEloquentBuilder($query): Builder
-    {
-        return new EntryFieldSortableBuilder($query);
     }
 }

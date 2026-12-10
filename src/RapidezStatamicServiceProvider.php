@@ -23,8 +23,6 @@ use Rapidez\Statamic\Http\ViewComposers\StatamicGlobalDataComposer;
 use Rapidez\Statamic\Listeners\ClearNavTreeCache;
 use Rapidez\Statamic\Listeners\SetCollectionsForNav;
 use Rapidez\Statamic\Tags\Alternates;
-use Statamic\Contracts\Assets\AssetContainerRepository;
-use Statamic\Eloquent\Assets\AssetContainerRepository as EloquentAssetContainerRepository;
 use Statamic\Events\GlobalSetDeleted;
 use Statamic\Events\GlobalVariablesSaved;
 use Statamic\Events\NavCreated;
@@ -48,19 +46,6 @@ class RapidezStatamicServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->extend(Sites::class, fn () => new SitesLinkedToMagentoStores());
-
-        // statamic-builder rebinds this repository to the Stache, which hides Eloquent asset containers.
-        $this->app->extend(AssetContainerRepository::class, function (AssetContainerRepository $repository, $app) {
-            $driverKey = config()->has('statamic.eloquent-driver.assets.container_model')
-                ? 'statamic.eloquent-driver.assets.driver'
-                : 'statamic.eloquent-driver.asset_containers.driver';
-
-            if (config($driverKey) !== 'eloquent') {
-                return $repository;
-            }
-
-            return $app->make(EloquentAssetContainerRepository::class);
-        });
 
         $this->app->singleton(RapidezStatamic::class);
 

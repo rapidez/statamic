@@ -4,64 +4,65 @@ namespace Rapidez\Statamic\Models\QueryBuilder;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\JoinClause;
-use Illuminate\Support\Facades\Schema;
+use StatamicRadPack\Runway\Resource;
+use StatamicRadPack\Runway\Runway;
 
+/**
+ * Runway sorts listings on the field handle, but fields that only exist on the
+ * linked entry are not columns of the Magento table. Those are sorted on the
+ * entry data instead. Table columns are read only in the Runway blueprints,
+ * so every other blueprint field is an entry field.
+ */
 class EntryFieldSortableBuilder extends Builder
 {
-    protected ?array $entryFields = null;
-
-    protected ?array $tableColumns = null;
-
     public function orderBy($column, $direction = 'asc')
     {
-        $model = $this->getModel();
-
-        if (! is_string($column) || ! method_exists($model, 'runwayResource') || ! $model->runwayResource()) {
+        if (! is_string($column) || ! $this->isEntryField($column)) {
             return parent::orderBy($column, $direction);
         }
 
-        $this->entryFields ??= $model->runwayResource()->blueprint()->fields()->all()
-            ->filter(fn ($field) => $field->visibility() !== 'read_only')
-            ->keys()
-            ->all();
-
-        $this->tableColumns ??= Schema::getColumnListing($model->getTable());
-
-        // Runway sorts on the column name, but fields that only live in the linked entry are not columns of the Magento table.
-        if (! in_array($column, $this->entryFields, true) || in_array($column, $this->tableColumns, true)) {
-            return parent::orderBy($column, $direction);
-        }
-
-        $entriesTable = $this->joinEntriesTable();
+        $this->joinEntries();
         $direction = strtolower($direction) === 'desc' ? 'desc' : 'asc';
 
-        return $this->orderByRaw("JSON_UNQUOTE(JSON_EXTRACT({$entriesTable}.data, ?)) {$direction}", ['$.'.$column]);
+        return $this->orderByRaw("JSON_UNQUOTE(JSON_EXTRACT({$this->entriesTable()}.data, ?)) {$direction}", ['$.'.$column]);
     }
 
-    protected function joinEntriesTable(): string
+    protected function isEntryField(string $column): bool
     {
         $model = $this->getModel();
-        $entriesTable = config('statamic.eloquent-driver.table_prefix', 'statamic_').'entries';
+        $resource = Runway::allResources()->first(fn (Resource $resource) => $resource->model() instanceof $model);
+        $field = $resource?->blueprint()->field($column);
+
+        return $field && $field->visibility() !== 'read_only';
+    }
+
+    protected function entriesTable(): string
+    {
+        return config('statamic.eloquent-driver.table_prefix', 'statamic_').'entries';
+    }
+
+    protected function joinEntries(): void
+    {
         $query = $this->getQuery();
+        $entriesTable = $this->entriesTable();
 
         if (collect($query->joins ?? [])->contains(fn (JoinClause $join) => $join->table === $entriesTable)) {
-            return $entriesTable;
+            return;
         }
+
+        $model = $this->getModel();
 
         // Without explicit columns the joined entry columns would overwrite the model attributes.
         if ($query->columns === null) {
             $this->select($model->getTable().'.*');
         }
 
-        $grammar = $query->getGrammar();
-        $linkColumn = $grammar->wrapTable($model->getTable()).'.'.$grammar->wrap($model->linkKey ?? $model->getKeyName());
+        $linkColumn = $query->getGrammar()->wrap($model->getTable().'.'.($model->linkKey ?? $model->getKeyName()));
 
         $this->leftJoin($entriesTable, function (JoinClause $join) use ($model, $entriesTable, $linkColumn) {
             $join->whereRaw("JSON_UNQUOTE(JSON_EXTRACT({$entriesTable}.data, ?)) = {$linkColumn}", ['$.'.$model->linkField])
                 ->where($entriesTable.'.collection', '=', $model->collection)
                 ->where($entriesTable.'.site', '=', $model->getSiteHandle());
         });
-
-        return $entriesTable;
     }
 }

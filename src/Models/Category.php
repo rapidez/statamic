@@ -4,7 +4,9 @@ namespace Rapidez\Statamic\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use StatamicRadPack\Runway\Traits\HasRunwayResource;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Rapidez\Statamic\Models\QueryBuilder\EntryFieldSortableBuilder;
 use Rapidez\Statamic\Models\Traits\HasContentEntry;
 use Rapidez\Statamic\Observers\RunwayObserver;
 use Rapidez\Statamic\Facades\RapidezStatamic;
@@ -23,5 +25,10 @@ class Category extends Model
     public function getTable()
     {
         return 'catalog_category_flat_store_'.RapidezStatamic::getCurrentStoreId();
+    }
+
+    public function newEloquentBuilder($query): Builder
+    {
+        return new EntryFieldSortableBuilder($query);
     }
 }

@@ -39,7 +39,12 @@
                                 >
                                     @if($brand->image)
                                         <div class="flex w-full h-full *:flex *:flex-1">
-                                            @responsive($brand->image, ['class' => 'object-contain w-full h-full max-h-44'])
+                                            <x-rapidez-statamic::image
+                                                :image="$brand->image"
+                                                :dimensions="[['h' => 176]]"
+                                                sizes="(min-width: 1280px) 200px, (min-width: 640px) 25vw, 50vw"
+                                                class="object-contain w-full h-full max-h-44"
+                                            />
                                         </div>
                                     @else
                                         {{ $brand->title }}

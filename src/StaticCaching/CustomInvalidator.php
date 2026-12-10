@@ -4,6 +4,7 @@ namespace Rapidez\Statamic\StaticCaching;
 
 use Illuminate\Support\Facades\Cache;
 use Statamic\Eloquent\Globals\GlobalSet;
+use Statamic\Eloquent\Globals\Variables;
 use Statamic\Eloquent\Structures\Nav;
 use Statamic\Eloquent\Structures\NavTree;
 use Statamic\Entries\Entry;
@@ -16,6 +17,7 @@ class CustomInvalidator extends DefaultInvalidator
     {
         if (
             $item instanceof GlobalSet
+            || $item instanceof Variables
             || $item instanceof Nav
             || $item instanceof NavTree
             || $this->rules === 'all'

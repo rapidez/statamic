@@ -1,3 +1,4 @@
+@use('Statamic\Assets\Asset')
 @php
     $brands = \Statamic\Facades\Entry::query()
         ->where('collection', 'brands')
@@ -37,9 +38,14 @@
                                     href="{{ $brand->url() }}"
                                     class="flex flex-1 items-center justify-center text-sm w-full border rounded-xl p-4 hover:border-emphasis h-32 md:text-base lg:h-40"
                                 >
-                                    @if($brand->image)
+                                    @if($brand->image instanceof Asset)
                                         <div class="flex w-full h-full *:flex *:flex-1">
-                                            @responsive($brand->image, ['class' => 'object-contain w-full h-full max-h-44'])
+                                            <x-justbetter::image
+                                                :image="$brand->image"
+                                                :dimensions="[['h' => 176]]"
+                                                sizes="(min-width: 1280px) 200px, (min-width: 640px) 25vw, 50vw"
+                                                class="object-contain w-full h-full max-h-44"
+                                            />
                                         </div>
                                     @else
                                         {{ $brand->title }}

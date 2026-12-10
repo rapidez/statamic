@@ -3,6 +3,7 @@ fields:
   -
     handle: image
     field:
+      max_files: 1
       mode: list
       container: assets
       restrict: false

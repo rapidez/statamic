@@ -12,11 +12,8 @@ class SitesLinkedToMagentoStores extends Sites
 {
     public function findByUrl($url)
     {
-        if ($site = once(fn() => $this->findByMageRunCode(request()->server('MAGE_RUN_CODE')))) {
-            return $site;
-        }
-
-        return once(fn() => parent::findByUrl($url));
+        return once(fn() => parent::findByUrl($url))
+            ?? once(fn() => $this->findByMageRunCode(request()->server('MAGE_RUN_CODE')));
     }
 
 

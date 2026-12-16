@@ -1,6 +1,22 @@
 # Changelog 
 
-[Unreleased changes](https://github.com/rapidez/statamic/compare/8.4.0...8.4.0)
+[Unreleased changes](https://github.com/rapidez/statamic/compare/8.5.0...8.5.0)
+## [8.5.0](https://github.com/rapidez/statamic/releases/tag/8.5.0) - 2026-12-08
+
+### Changed
+
+- Use link fieldtype in navigation (#224)
+- Update blade-component / slideover (#240)
+
+### Fixed
+
+- Set Rapidez store from selected site in CP (#232, #235)
+- Fix localized fields of Runway entries saved from the CP (#238)
+- Update Eventy constraint to allow 0.9 (#239)
+- Avoid doing count() on null (#241)
+
+
+
 ## [8.4.0](https://github.com/rapidez/statamic/releases/tag/8.4.0) - 2026-11-18
 
 ### Changed

@@ -2,6 +2,7 @@
 
 namespace Rapidez\Statamic\Extend\Link;
 
+use Statamic\Facades\Blink;
 use StatamicRadPack\Runway\ResourceLinkType;
 
 /**
@@ -13,8 +14,12 @@ class MagentoRunwayLinkType extends ResourceLinkType
 {
     public function resolve(string $id, $parent = null, bool $localize = false): mixed
     {
-        $model = parent::resolve($id, $parent, $localize);
+        $cacheKey = implode(':', ['rapidez-runway-link', $this->handle(), $id, config('rapidez.store'), (int) $localize]);
 
-        return $model ? new MagentoModelLink($model) : null;
+        return Blink::once($cacheKey, function () use ($id, $parent, $localize) {
+            $model = parent::resolve($id, $parent, $localize);
+
+            return $model ? new MagentoModelLink($model) : null;
+        });
     }
 }

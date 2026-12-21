@@ -1,8 +1,5 @@
-@if ($field['display'] ?? false)
-    <x-rapidez::label>@lang($field['display'])</x-rapidez::label>
-@endif
-<div class="flex flex-col gap-3">
+<div class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-12">
     @foreach ($field['fields'] ?? [] as $groupField)
-        @include('rapidez-statamic::form_fields.default', ['field' => $groupField])
+        @include('rapidez-statamic::components.form.field', ['field' => $groupField])
     @endforeach
 </div>

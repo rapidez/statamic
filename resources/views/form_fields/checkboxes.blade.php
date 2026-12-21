@@ -1,16 +1,13 @@
-@if ($field['display'] ?? false)
-    <x-rapidez::label>@lang($field['display'])</x-rapidez::label>
-@endif
-@foreach($field['options'] as $key => $label)
-    <x-rapidez::input.checkbox
-        :name="$field['handle']"
-        :id="$key"
-        :value="$key"
-        :type="$field['type']"
-        :class="$field['error'] ? 'border-red-500' : ''"
-        :required="in_array('required', $field['validate'] ?? [])"
-        v-model="formData.{{ $key }}"
-    >
-        {{ $label }}
-    </x-rapidez::input.checkbox>
-@endforeach
+{{-- No required attribute: the browser would then require every checkbox, the server validates the group. --}}
+<div @class(['flex gap-x-6 gap-y-2', 'flex-wrap' => $field['inline'] ?? false, 'flex-col' => ! ($field['inline'] ?? false)])>
+    @foreach ($field['options'] ?? [] as $value => $label)
+        <x-rapidez::input.checkbox
+            :name="$name . '[]'"
+            :value="$value"
+            :v-model="$model"
+            v-bind:aria-invalid="{{ $ariaInvalid }}"
+        >
+            {{ $label ?? $value }}
+        </x-rapidez::input.checkbox>
+    @endforeach
+</div>

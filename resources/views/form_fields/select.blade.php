@@ -1,23 +1,19 @@
-<label>
-    @if ($field['display'] ?? false)
-        <x-rapidez::label>@lang($field['display'])</x-rapidez::label>
-    @endif
-    <x-rapidez::input.select
-        :name="$field['handle']"
-        :value="$field['old'] ?: $field['default'] ?? ''"
-        :class="$field['error'] ? 'border-red-500' : ''"
-        :required="in_array('required', $field['validate'] ?? [])"
-        v-model="formData.{{ $field['handle'] }}"
-    >
-        @if (!($field['default'] ?? ''))
-            <option value="null" disabled selected>
-                {{ $field['placeholder'] ?? '' }}
-            </option>
-        @endif
-        @foreach ($field['options'] ?? [] as $option => $label)
-            <option value="{{ $option }}" @selected($option == $field['default'] ?? '')>
-                {{ $label }}
-            </option>
-        @endforeach
-    </x-rapidez::input.select>
-</label>
+@php
+    $isMultiple = (bool) ($field['multiple'] ?? false);
+@endphp
+<x-rapidez::input.select
+    :name="$name . ($isMultiple ? '[]' : '')"
+    :id="$field['id']"
+    :multiple="$isMultiple"
+    :required="$isRequired"
+    @class(['aria-invalid:border-red-600', 'h-auto min-h-28 py-2 bg-none pr-3.5' => $isMultiple])
+    :v-model="$model"
+    v-bind:aria-invalid="{{ $ariaInvalid }}"
+>
+    @unless ($isMultiple)
+        <option :value="null" disabled>{{ $field['placeholder'] ?? __('Make a choice') }}</option>
+    @endunless
+    @foreach ($field['options'] ?? [] as $value => $label)
+        <option value="{{ $value }}">{{ $label ?? $value }}</option>
+    @endforeach
+</x-rapidez::input.select>

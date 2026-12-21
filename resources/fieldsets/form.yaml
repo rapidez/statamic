@@ -11,3 +11,25 @@ fields:
       listable: hidden
       instructions_position: above
       visibility: visible
+  -
+    handle: submission_text
+    field:
+      buttons:
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - removeformat
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: 'Submission text'
+      instructions: 'Shown after the form is sent. Leave empty for the default text.'
+      localizable: true
+  -
+    handle: redirect_url
+    field:
+      type: link
+      display: 'Redirect after submit'
+      instructions: 'Leave empty to only show the submission text.'
+      localizable: true

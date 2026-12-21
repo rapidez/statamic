@@ -1,1 +1,1 @@
-@includeFirstSafe(['form_fields.select', 'rapidez-statamic::form_fields.select'])
+@include('rapidez-statamic::form_fields.select')

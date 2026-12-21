@@ -1,18 +1,3 @@
-{{--
-Renders a Statamic form with Vue: conditional fields, sections as steps and validation errors per field.
-
-Usage:
-<x-rapidez-statamic::form form-handle="contact" />
-
-With your own submit button (it gets the `loading` slot prop from form-submission):
-<x-rapidez-statamic::form form-handle="contact">
-    <x-slot:submit>
-        <x-rapidez::button.conversion type="submit" v-bind:disabled="loading">@lang('Send')</x-rapidez::button.conversion>
-    </x-slot:submit>
-</x-rapidez-statamic::form>
-
-Override a single field type in resources/views/vendor/rapidez-statamic/form_fields/{type}.blade.php.
---}}
 @props([
     'formHandle' => null,
     'buttonText' => null,

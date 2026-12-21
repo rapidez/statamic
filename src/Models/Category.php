@@ -37,6 +37,8 @@ class Category extends CoreCategory
     #[Scope]
     protected function runwayListing(Builder $query): void
     {
+        $query->where('catalog_category_entity.path', 'like', '1/' . config('rapidez.root_category_id') . '/%');
+
         $nameAttributeId = Attribute::getCached()['name']->attribute_id ?? null;
 
         if ($nameAttributeId) {

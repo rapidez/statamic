@@ -42,11 +42,10 @@ class SitesLinkedToMagentoStores extends Sites
                         continue;
                     }
 
-                    Rapidez::setStore($store['store_id']);
+                    $locale = $configModel::getValue('general/locale/code', scopeId: $store['store_id']);
+                    $url = $configModel::getValue('web/secure/base_url', scopeId: $store['store_id']);
 
-                    $locale = $configModel::getCachedByPath('general/locale/code');
                     $lang = explode('_', $locale)[0] ?? '';
-                    $url = $configModel::getCachedByPath('web/secure/base_url');
 
                     $sites[$store['code']] = [
                         'name' => $store['name'] ?? $store['code'],

@@ -2,14 +2,21 @@
 
 namespace Rapidez\Statamic\Models\Traits;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\DB;
 use Rapidez\Statamic\Models\BaseEntry;
+use Rapidez\Statamic\Models\QueryBuilder\EntryFieldSortableBuilder;
 use Statamic\Facades\Site;
 use Statamic\Statamic;
 
 trait HasContentEntry
 {
+    public function newEloquentBuilder($query): Builder
+    {
+        return new EntryFieldSortableBuilder($query);
+    }
+
     public function entry(): BelongsTo
     {
         return $this

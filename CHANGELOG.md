@@ -1,6 +1,18 @@
 # Changelog 
 
-[Unreleased changes](https://github.com/rapidez/statamic/compare/8.5.0...8.5.0)
+[Unreleased changes](https://github.com/rapidez/statamic/compare/8.5.1...8.5.1)
+## [8.5.1](https://github.com/rapidez/statamic/releases/tag/8.5.1) - 2026-12-22
+
+### Removed
+
+- Removed static path overwriting (#244)
+
+### Fixed
+
+- Set the blueprint on entries created from a Runway resource (#249)
+
+
+
 ## [8.5.0](https://github.com/rapidez/statamic/releases/tag/8.5.0) - 2026-12-08
 
 ### Changed

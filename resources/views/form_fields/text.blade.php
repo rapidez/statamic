@@ -1,18 +1,18 @@
-<label>
-    @if ($field['display'] ?? false)
-        <x-rapidez::label>@lang($field['display'])</x-rapidez::label>
-    @endif
-    <x-rapidez::input
-        :name="$field['handle']"
-        :type="$field['input_type']"
-        :value="$field['old'] ?: $field['value']"
-        :placeholder="$field['placeholder'] ?? false"
-        :class="$field['error'] ? 'border-red-500' : ''"
-        :maxlength="$field['character_limit'] ?? false"
-        :required="in_array('required', $field['validate'] ?? [])"
-        v-model="formData.{{ $field['handle'] }}"
-    />
-    @if($field['error'])
-        <div class="text-red-500">{{ $field['error'] }}</div>
-    @endif
-</label>
+@php
+    $pattern = collect($field['validate'] ?? [])->first(fn (string $rule): bool => str_starts_with($rule, 'regex:'));
+    // Statamic stores the rule as a PHP regex with delimiters, the HTML pattern attribute needs the bare expression.
+    $pattern = $pattern ? trim((string) preg_replace('|/[gimsxUu]*$|', '', substr($pattern, 6)), '/') : null;
+@endphp
+<x-rapidez::input
+    :name="$name"
+    :id="$field['id']"
+    :type="$field['input_type'] ?? 'text'"
+    :placeholder="$field['placeholder'] ?? null"
+    :autocomplete="$field['autocomplete'] ?? null"
+    :maxlength="$field['character_limit'] ?? null"
+    :pattern="$pattern"
+    :required="$isRequired"
+    class="aria-invalid:border-red-600"
+    :v-model="$model"
+    v-bind:aria-invalid="{{ $ariaInvalid }}"
+/>

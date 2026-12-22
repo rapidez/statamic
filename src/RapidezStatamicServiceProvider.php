@@ -38,6 +38,7 @@ use Statamic\Events\GlobalVariablesSaved;
 use Statamic\Events\NavCreated;
 use Statamic\Events\NavTreeSaved;
 use Statamic\Facades\Blueprint;
+use Statamic\Forms\Fieldtypes\Heading;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Permission;
 use Statamic\Facades\Site;
@@ -107,7 +108,8 @@ class RapidezStatamicServiceProvider extends ServiceProvider
             ->bootWidgets()
             ->bootCpRoutes()
             ->bootVite()
-            ->bootDashboardIndexerWidget();
+            ->bootDashboardIndexerWidget()
+            ->bootFormFieldtypes();
 
         Vue::register();
         Alternates::register();
@@ -116,6 +118,7 @@ class RapidezStatamicServiceProvider extends ServiceProvider
     protected function bootTranslations(): self
     {
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'rapidez-statamic');
+        $this->loadJsonTranslationsFrom(__DIR__.'/../lang');
 
         return $this;
     }
@@ -445,5 +448,28 @@ class RapidezStatamicServiceProvider extends ServiceProvider
             ->first();
 
         return $site?->handle() ?? config('rapidez.store_code');
+    }
+
+    protected function bootFormFieldtypes(): self
+    {
+        // The form builder fieldtypes only exist in newer Statamic 6 releases.
+        if (! class_exists(Heading::class)) {
+            return $this;
+        }
+
+        Heading::appendConfigField('heading_type', [
+            'type' => 'select',
+            'display' => 'Level',
+            'instructions' => 'Choose the level that fits below the title of the page or component.',
+            'options' => [
+                'h2' => 'H2',
+                'h3' => 'H3',
+                'h4' => 'H4',
+                'strong' => 'Strong',
+            ],
+            'default' => 'h3',
+        ]);
+
+        return $this;
     }
 }

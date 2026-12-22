@@ -44,6 +44,9 @@
         "tdwesten/statamic-builder": "^3.0",
         "tormjens/eventy": "~0.8"
     },
+    "suggest": {
+        "justbetter/statamic-turnstile": "Adds a Cloudflare Turnstile field to forms"
+    },
     "conflict": {
         "justbetter/statamic-glide-directive": "<4.1.0"
     },

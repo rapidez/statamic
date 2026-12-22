@@ -15,6 +15,7 @@ class RunwayObserver
         if (!$model->entry || !$entry = StatamicEntry::fromModel($model->entry)) {
             $entry = Entry::make()
                 ->collection($model->collection)
+                ->blueprint($model->runwayResource()->handle())
                 ->locale($model->getSiteHandle())
                 ->data([$model->linkField => $model->{$model->linkKey ?? $model->getKeyName()}]);
         }

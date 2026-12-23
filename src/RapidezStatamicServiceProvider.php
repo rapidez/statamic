@@ -2,6 +2,7 @@
 
 namespace Rapidez\Statamic;
 
+use ErrorException;
 use Illuminate\Foundation\Bootstrap\BootProviders;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Blade;
@@ -382,8 +383,14 @@ class RapidezStatamicServiceProvider extends ServiceProvider
         $target = public_path('vendor/rapidez/statamic/build');
 
         if ($source && ! file_exists($target)) {
-            File::ensureDirectoryExists(dirname($target));
-            File::link($source, $target);
+            try {
+                File::ensureDirectoryExists(dirname($target));
+                File::link($source, $target);
+            } catch (ErrorException $exception) {
+                if (! file_exists($target)) {
+                    throw $exception;
+                }
+            }
         }
 
         Statamic::vite('rapidez/statamic', [

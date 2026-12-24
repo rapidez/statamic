@@ -33,6 +33,7 @@ use Rapidez\Statamic\Listeners\SetCollectionsForNav;
 use Rapidez\Statamic\StaticCaching\CustomInvalidator;
 use Rapidez\Statamic\Tags\Alternates;
 use Rapidez\Statamic\Widgets\Indexer;
+use Spatie\Blink\Blink;
 use Statamic\Events\GlobalSetDeleted;
 use Statamic\Events\GlobalVariablesSaved;
 use Statamic\Events\NavCreated;
@@ -62,6 +63,8 @@ class RapidezStatamicServiceProvider extends ServiceProvider
         $this->app->extend(Sites::class, fn () => new SitesLinkedToMagentoStores());
 
         $this->app->singleton(RapidezStatamic::class);
+
+        $this->app->scoped('rapidez-statamic.links', fn (): Blink => new Blink);
 
         $this->app->bind(ImportsBrands::class, ImportBrandsAction::class);
 

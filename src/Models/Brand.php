@@ -7,10 +7,8 @@ use StatamicRadPack\Runway\Traits\HasRunwayResource;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute as CastAttribute;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Rapidez\Core\Facades\Rapidez;
-use Rapidez\Core\Models\Attribute;
 use Rapidez\Statamic\Models\Traits\HasContentEntry;
 use Rapidez\Statamic\Observers\RunwayObserver;
 use Rapidez\Statamic\Facades\RapidezStatamic;
@@ -53,15 +51,19 @@ class Brand extends Model
                 ->where('attribute_id', config('rapidez.statamic.runway.brand_attribute_id'));
 
             if (! config('rapidez.statamic.runway.show_brands_without_products')) {
-                $brandAttribute = Cache::remember(
-                    'runway-brand-attribute',
-                    now()->addDay(),
-                    fn() => Attribute::find(config('rapidez.statamic.runway.brand_attribute_id'))?->code ?? 'manufacturer',
-                );
+                $brandAttributeId = config('rapidez.statamic.runway.brand_attribute_id');
+                $storeId = RapidezStatamic::getCurrentStoreId();
 
-                Rapidez::withStore(RapidezStatamic::getCurrentStoreId(), function() use (&$builder, $brandAttribute) {
-                    $builder->whereExists(Product::query()->whereAttributeNotNull($brandAttribute));
-                });
+                $productIds = Rapidez::withStore($storeId, fn () => Product::query()
+                    ->toBase()
+                    ->select('catalog_product_entity.entity_id'));
+
+                $builder->whereIn('eav_attribute_option.option_id', fn ($query) => $query
+                    ->select('value')
+                    ->from('catalog_product_entity_int')
+                    ->where('attribute_id', $brandAttributeId)
+                    ->whereIn('store_id', [0, $storeId])
+                    ->whereIn('entity_id', $productIds));
             }
         });
     }

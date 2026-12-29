@@ -31,7 +31,7 @@ class MigrateNavLinks extends Command
 
     protected $description = 'Migrate product, category and brand navigation items to the link field';
 
-    protected const RESOURCES = ['product', 'category', 'brand'];
+    protected const RESOURCES = ['product', 'category', 'brand', 'products', 'categories', 'brands'];
 
     protected array $rows = [];
 
@@ -88,7 +88,7 @@ class MigrateNavLinks extends Command
             $entry = $link ? null : EntryFacade::find($item['entry'] ?? null);
 
             if ($entry && in_array($entry->collectionHandle(), static::RESOURCES)) {
-                $link = $this->linkFromFields($entry->data()->all(), $this->resourceFields($entry->blueprint()));
+                $link = $this->linkFromFields($entry->values()->all(), $this->resourceFields($entry->blueprint()));
 
                 if ($link) {
                     $item['title'] ??= $entry->title;

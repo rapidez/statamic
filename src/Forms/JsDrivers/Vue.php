@@ -4,6 +4,7 @@ namespace Rapidez\Statamic\Forms\JsDrivers;
 
 use Statamic\Forms\JsDrivers\AbstractJsDriver;
 use Statamic\Statamic;
+use Statamic\Support\Arr;
 
 class Vue extends AbstractJsDriver
 {
@@ -14,9 +15,15 @@ class Vue extends AbstractJsDriver
     {
         $conditions = Statamic::modify($field->conditions())->toJson()->entities();
 
-        return [
+        $fieldData = [
             'show_field' => 'window.Statamic.$conditions.showField('.$conditions.', formData, \''.$field->handle().'\')',
         ];
+
+        if ($field->type() === 'image_choice' && $field->get('multiple')) {
+            $fieldData['default'] = Arr::wrap($data['default'] ?? null);
+        }
+
+        return $fieldData;
     }
 
     /**
@@ -27,7 +34,7 @@ class Vue extends AbstractJsDriver
     {
         if (
             ! $field->fieldtype()->hasJsDriverDataBinding()
-            || in_array($field->type(), ['assets', 'files'])
+            || in_array($field->type(), ['assets', 'files', 'form_upload'])
             || str_contains($field->handle(), '.')
         ) {
             return [];

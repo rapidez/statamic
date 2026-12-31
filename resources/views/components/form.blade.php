@@ -16,7 +16,7 @@
     @return
 @endif
 
-<form-conditions :initial-data='@json(Arr::pluck($form['fields'], 'default', 'handle'))' v-slot="{ formData }">
+<form-conditions :initial-data="{{ json_encode(Arr::pluck($form['fields'], 'default', 'handle')) }}" v-slot="{ formData }">
     <form-submission v-slot="{ submit, success }">
         <div v-cloak v-if="success">
             {!! $successText !!}
